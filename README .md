@@ -553,3 +553,6 @@ LedgerCore is a practical exploration of backend engineering problems that becom
 - How to test financial invariants instead of checking only HTTP status codes.
 
 The emphasis is not just on making endpoints work. It is on understanding the failure modes behind them and designing the database and application flow to preserve correctness.
+
+
+### Going for Dockerizing the APP
