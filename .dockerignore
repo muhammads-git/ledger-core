@@ -1,0 +1,11 @@
+
+.venv/
+venv/
+walletenv/
+__pycache__/
+.pytest_cache/
+.git/
+.env
+*.pyc
+.gitignore
+test-output.txt
