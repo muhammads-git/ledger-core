@@ -9,8 +9,30 @@ services:
       - "5432:5432"
     volumes: 
       - walletapi-postgres-data:/var/lib/postgresql/data
+    networks:
+      - walletapi-network
+  api:
+    # if the image is already built
+    image: wallet-api
+    # if you want your compose to build an image from Dockerfile, you can use build and tell to use the specific Dockerfile to build
+    # build: .
+    env_file:
+      - .env
+    
+    ports:
+      - "8000:8000"
+    networks:
+      - walletapi-network
   
 volumes:
   walletapi-postgres-data: 
+    external: true
+    name: walletapi-postgres-data
+
+networks:
+  walletapi-network:
+    external: true
+    name: walletapi-network
+    
 
   
