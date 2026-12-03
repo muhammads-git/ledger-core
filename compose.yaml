@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: walletuser
+      POSTGRES_PASSWORD: walletpass
+      POSTGRES_DB: walletdb
+    ports:
+      - "5432:5432"
+    volumes: 
+      - walletapi-postgres-data:/var/lib/postgresql/data
+  
+volumes:
+  walletapi-postgres-data: 
+
+  
