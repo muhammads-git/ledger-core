@@ -134,12 +134,7 @@ def withdraw_money(withdraw : withdrawRequest,db : Session = Depends(get_db),cur
 
 
 @trans_router.post('/transaction/transfer')
-def transfer_money(
-    request: Request,
-    transfer: TransferCredentials,
-    Idempotency_key: str = Header(..., alias="Idempotency-Key"),
-    db: Session = Depends(get_db),
-    current_user=Depends(getCurrentUser)
+def transfer_money(request: Request,transfer: TransferCredentials,Idempotency_key: str = Header(..., alias="Idempotency-Key"),db: Session = Depends(get_db),current_user=Depends(getCurrentUser)
 ):
     try:
         user = db.query(Account).filter(

@@ -1,8 +1,8 @@
 # LedgerCore — Double-Entry Wallet API
 
-A wallet backend built with **FastAPI, PostgreSQL, SQLAlchemy, and Docker**. The project focuses on financial correctness: recording money movement as an append-only ledger, protecting balance checks under concurrent requests, making client retries safe with idempotency, and running the application and database in isolated containers.
+The project focuses on **FINANCIAL** correctness: recording money movement as an append-only ledger, protecting balance checks under concurrent requests, making client retries safe with idempotency, and running the application and database in isolated containers.
 
-> **Project status:** This is an engineering project demonstrating core wallet, ledger, and containerization patterns. It is not presented as a production-ready banking platform. Production deployment would require further security review, operational controls, monitoring, reconciliation, backup and recovery procedures, and load testing.
+> **Project status:** This is an engineering project demonstrating core wallet, ledger, and Banking systems patterns. It is not presented as a production-ready banking platform. Production deployment would require further security review, operational controls, monitoring, reconciliation, backup and recovery procedures, and load testing.
 
 ---
 
