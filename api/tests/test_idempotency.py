@@ -11,6 +11,11 @@ from fastapi.testclient import TestClient
 from fastapi import HTTPException,Header,Response,Request
 from sqlalchemy import text
 from api.schema.schema import CurrencyEnum
+from api.router.transactions import deposit_money
+from decimal import Decimal
+
+
+
 
 # User 1
 FIRSTNAME="Ali"
@@ -48,7 +53,7 @@ def insert_two_users():
         user_b_id = user_b.id
         db.commit()
 
-        return user_a_id,user_a_id
+        return user_a,user_a
 
 def make_accounts(id_1,id_2):
     # seach this id in db 
@@ -91,13 +96,64 @@ def make_accounts(id_1,id_2):
 
             return user_a_acc.id,user_b_acc.id
 
-    
+
+# fastapi client
+client = TestClient(app)
+
+# LOGIN
+def login_user(client,email,password):
+    response = client.post('/login',data={'username':email,'password':password})
+    assert response.status_code == 200
+
+    return response.json()["access_token"]
+
 
 def initialize_balance():
-    user_a_id,user_b_id = insert_two_users()
-    a_acc_id,b_acc_id = make_accounts(user_a_id,user_b_id) # returns the accounts ids
+    user_a,user_b = insert_two_users()
 
+    # call login and get the token
+    user_a_token = login_user(client,EMAIL,TEST_PASSWORD)
+
+    a_acc_id,b_acc_id = make_accounts(user_a.id,user_b.id) # returns the accounts ids
+
+    # call deposit 
+    response = client.post('/transaction/deposit',json={
+              "amount":"1000.00",
+              "decsription":"Test deposits"
+                },
+                headers={"Authorization":f"Bearer {user_a_token}"})
+
+    #assertions
+    print(f'Response from deposit endpoint....is JSON :{response.json()}')
+    assert response.status_code == 200
+
+
+
+# fixture
+# first check the what happens when the key is same and payload is also same
+# Expected: 
+#   return previous results of the previous request with same key and payload......
+#   lets see if our fix and implementaion of idempotency is working ...
+
+@pytest.fixture
+def test_idempotency_samekey_samepayload():
     pass
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ############## integrations TESTSSSSSSSS ######################
 
 
