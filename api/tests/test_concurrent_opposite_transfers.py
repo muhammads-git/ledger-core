@@ -24,7 +24,6 @@ from api.auths.auths_utitlies import hashPassword
 
 TEST_PASSWORD = "TestPassword123!"
 
-
 @pytest.fixture
 def opposite_transfer_setup():
     """Create two fresh users, accounts, and initial balances."""
@@ -168,7 +167,7 @@ def test_concurrent_opposite_transfers(opposite_transfer_setup):
             )
 
     def transfer_b_to_a():
-
+        
         with TestClient(app) as client:
 
             barrier.wait()
@@ -258,7 +257,8 @@ def test_concurrent_opposite_transfers(opposite_transfer_setup):
         db.close()
 
 
-        # read the code, and review the simultenous tranfers , not 1 first 2 later... 
+        # read the code:
+        # and review the simultenous tranfers , not 1 first 2 later... 
         # the reason of using threading module is to ensure boht request run with two threads, 
         # each thread runs its transaction, using brarier reason is that, barrier would stop and start
         # the request at the same time, mean both threads start executing the code at the exact milisecond ..
