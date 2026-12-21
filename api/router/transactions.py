@@ -179,6 +179,8 @@ def transfer_money(request: Request,transfer: TransferCredentials,Idempotency_ke
         ).first()
 
         # 4. Handle retry/ means idempotecy key found with two cases!!
+        # handles same key + same payload (returns previous response payload)
+        # handles same key + diff payload (raise )
         if existing_record:
 
             # Same key, different request data
